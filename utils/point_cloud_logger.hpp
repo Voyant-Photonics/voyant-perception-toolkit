@@ -17,22 +17,22 @@
  * @class PointCloudLogger
  * @brief This class provide tools to log data. Currently only csv is supported.
  */
-class PointCloudLogger {
- public:
-  PointCloudLogger();
-  ~PointCloudLogger();
+class PointCloudLogger
+{
+public:
+    PointCloudLogger();
+    ~PointCloudLogger();
 
-  // Initialize the csv headers
-  bool initializeCSV(const std::string &filename);
+    // Initialize the csv headers
+    bool initializeCSV(const std::string& filename);
 
-  // Write points immediately (sequential)
-  void writePointsSequential(const std::vector<VoyantPoint> &points,
-                             const VoyantFrameWrapper &frame);
+    // Write points immediately (sequential)
+    void writePointsSequential(const std::vector<VoyantPoint>& points, const VoyantFrameWrapper& frame);
 
-  // Close the csv properly
-  void finalizeCSV();
+    // Close the csv properly
+    void finalizeCSV();
 
- private:
-  std::ofstream csv_file;
-  bool csv_initialized = false;
+private:
+    std::ofstream csv_file;
+    bool          csv_initialized = false;
 };
